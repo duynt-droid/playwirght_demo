@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
   await expect(page).toHaveTitle(/Todo List/); 
   await expect(page.getByPlaceholder('What needs to be done?')).toBeVisible();
 
-});
+})
 
  test.describe('Todo', () => {
   test('todo', async ({ page }) => {
@@ -44,6 +44,7 @@ test.beforeEach(async ({ page }) => {
     await expect(nametodo).toHaveCount(2);
 
     //TC05: Nhấn button completed chỉ hiển thị data đã hoàn thành
+    ////////
     await page.getByRole('button', { name: 'Completed' }).click();
     await expect(nametodo).toHaveCount(1);   
   
@@ -57,7 +58,6 @@ test.beforeEach(async ({ page }) => {
 
  //TC07: Có thể xóa từng item:
     await itemcheckONOFF.getByRole('button', { name: /Delete/i }).click();
-
     await expect(nametodo).toHaveCount(2);
 
  //TC08: Có thể xóa tất cả item đã hoàn thành:
